@@ -1,34 +1,31 @@
-# Greeting at start
-print("Hello! I'm a simple Chatbot")
+GREETINGS = ("hi", "hello", "wassup", "there", "hey")
+GOODBYES = ("bye", "goodbye", "see ya", "cya", "see you later")
 
-# greet dictionary to respond to
-greet_list = ['hi', 'hello', 'wassup', 'there', 'hey']
-# bye dictionary to respond to
-bye_list = ['bye', 'goodbye', 'see ya', 'cya', 'see you later']
-# name dictionary to respond to
-name_list = ['name', 'youre', 'your']
 
-while True:
-	responses = []
-	user_input = input("You: ")
+def respond(message):
+    text = message.lower()
+    if any(word in text for word in GOODBYES):
+        return ["Bot: Goodbye"], True
 
-	# Using individual if statements so that all are checked at once in the user input
-	if any(word in user_input.lower() for word in bye_list):
-		print("Bot: Goodbye")
-		break
+    responses = []
+    if any(word in text for word in ("name", "youre", "your")):
+        responses.append("Bot: Im SimpleBot")
+    if "how" in text or "who" in text:
+        responses.append("Bot: Thanks for asking, but im just code")
+    if any(word in text for word in GREETINGS):
+        responses.append("Bot: Hi! How may I help you?")
+    return responses or [f"Bot: {message}"], False
 
-	if any(word in user_input.lower() for word in name_list):
-		responses.append("Bot: Im SimpleBot")
 
-	if 'how' in user_input.lower() or 'who' in user_input.lower():
-		responses.append("Bot: Thanks for asking, but im just code")
+def main():
+    print("Hello! I'm a simple Chatbot")
+    while True:
+        responses, should_exit = respond(input("You: "))
+        for response in responses:
+            print(response)
+        if should_exit:
+            break
 
-	if any(word in user_input.lower() for word in greet_list):
-		responses.append("Bot: Hi! How may I help you?")
 
-	if not responses:	#Echoing user input as a default
-		print(f"Bot: ", user_input)
-	else:
-		for r in responses:
-			print(r)
-		
+if __name__ == "__main__":
+    main()
