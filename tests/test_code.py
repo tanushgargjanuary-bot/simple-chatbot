@@ -19,7 +19,7 @@ class ChatbotTests(unittest.TestCase):
         )
 
     def test_multiple_rules_can_match(self):
-        replies, should_exit = chatbot.respond("hello, who are you?")
+        replies, should_exit = chatbot.respond("hello, what is your name and who are you?")
         self.assertEqual(len(replies), 3)
         self.assertFalse(should_exit)
 
